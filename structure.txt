@@ -1,0 +1,36 @@
+spring-petclinic-microservices/
+│
+├── terraform/
+│
+├── k8s/
+│
+├── monitoring/
+│
+├── nginx/
+│
+├── .github/
+│   └── workflows/
+│       └── cicd.yml
+│
+├── spring-petclinic-api-gateway/
+│   └── Dockerfile
+│
+├── spring-petclinic-config-server/
+│   └── Dockerfile
+│
+├── spring-petclinic-discovery-server/
+│   └── Dockerfile
+│
+├── spring-petclinic-customers-service/
+│   └── Dockerfile
+│
+├── spring-petclinic-vets-service/
+│   └── Dockerfile
+│
+├── spring-petclinic-visits-service/
+│   └── Dockerfile
+│
+├── spring-petclinic-genai-service/
+│   └── Dockerfile
+│
+└── docker-compose.yml

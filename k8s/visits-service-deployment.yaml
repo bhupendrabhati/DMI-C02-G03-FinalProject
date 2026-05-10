@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: visits-service
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: visits-service
+
+  template:
+    metadata:
+      labels:
+        app: visits-service
+
+    spec:
+      containers:
+      - name: visits-service
+
+        image: bhupendrabhati/visits-service
+
+        ports:
+        - containerPort: 8083
+
+        env:
+          - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+            value: "http://discovery-server:8761/eureka"
+
+          - name: SPRING_CONFIG_IMPORT
+            value: "configserver:http://config-server:8888"

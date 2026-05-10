@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: discovery-server
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: discovery-server
+
+  template:
+    metadata:
+      labels:
+        app: discovery-server
+
+    spec:
+      containers:
+      - name: discovery-server
+
+        image: bhupendrabhati/discovery-server
+
+        ports:
+        - containerPort: 8761
+
+        env:
+        - name: CONFIG_SERVER_URL
+          value: "http://config-server:8888"

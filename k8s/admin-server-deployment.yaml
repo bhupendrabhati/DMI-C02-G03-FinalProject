@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: admin-server
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: admin-server
+
+  template:
+    metadata:
+      labels:
+        app: admin-server
+
+    spec:
+      containers:
+      - name: admin-server
+
+        image: bhupendrabhati/admin-server:latest
+
+        ports:
+        - containerPort: 9091
+
+        #env:
+        #- name: EUREKA_SERVER
+          #value: "http://discovery-server:8761/eureka"
+
+        #- name: CONFIG_SERVER_URL
+          #value: "http://config-server:8888"
+
+        env:
+        - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+          value: "http://discovery-server:8761/eureka"
+
+        - name: SPRING_CONFIG_IMPORT
+          value: "configserver:http://config-server:8888"
