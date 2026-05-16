@@ -287,3 +287,121 @@ For pull requests, editor preferences are available in the [editor config](.edit
 ## Supported by
 
 [![JetBrains logo](https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg)](https://jb.gg/OpenSourceSupport)
+
+
+# 🐾 Spring PetClinic Microservices – Modern UI Redesign
+
+A modernized version of the famous Spring PetClinic Microservices application built using Spring Boot, Spring Cloud, AngularJS, and enhanced with a beautiful custom UI redesign, chatbot integration, and DevOps-ready architecture.
+
+✨ Project Highlights
+
+✅ Modern responsive UI redesign
+✅ Interactive pet showcase section
+✅ Spring AI Chatbot integration
+✅ Microservices architecture using Spring Cloud
+✅ API Gateway & Eureka Discovery
+✅ Docker & Kubernetes ready
+✅ Monitoring support with Grafana & Prometheus
+✅ AWS / DevOps deployment friendly
+
+🚀 UI Enhancements Added
+
+This project includes a complete custom redesign of the frontend interface:
+
+🎨 Modern Hero Section
+🐶 Interactive Pet Gallery
+💬 Floating AI Chat Assistant
+🚨 Emergency Help Button
+📱 Responsive Mobile-Friendly Design
+✨ Smooth Hover Animations
+🌈 Improved Card Layouts
+🧩 Better User Experience
+👨‍💻 UI Redesign By
+
+Bhupendra Bhati
+
+🏗️ Microservices Architecture
+
+This project consists of multiple Spring Boot microservices:
+
+Service	Description
+API Gateway	Routes all client requests
+Discovery Server	Eureka service registry
+Config Server	Centralized configuration
+Customers Service	Owner & pet management
+Vets Service	Veterinarian information
+Visits Service	Appointment records
+GenAI Service	AI Chatbot integration
+🛠️ Technologies Used
+Backend
+Java 17
+Spring Boot
+Spring Cloud
+Spring AI
+Eureka Discovery
+Spring Cloud Gateway
+Resilience4j
+Frontend
+AngularJS
+Bootstrap
+HTML5
+CSS3
+JavaScript
+DevOps & Cloud
+Docker
+Kubernetes
+Maven
+Grafana
+Prometheus
+OpenTelemetry
+📸 Application Screenshots
+
+## Modern Home Page UI
+![alt text](image.png)
+
+## Interactive Pet Gallery
+![alt text](image-2.png)
+
+## AI Chat Assistant
+![alt text](image-3.png)
+
+# ▶️ Running the Project
+
+## Clone Repository
+git clone https://github.com/bhupendrabhati/DMI-C02-G03-FinalProject
+
+## Enter into Directory
+cd DMI-C02-G03-FinalProject
+
+## Start Services
+./mvnw spring-boot:run
+
+## Open Application (if running in local machine)
+http://localhost:8080
+
+## 🐳 Run with Docker
+./mvnw clean install -P buildDocker
+docker compose up
+
+## 📊 Monitoring
+Grafana → http://localhost:3030
+Prometheus → http://localhost:9091
+Eureka Dashboard → http://localhost:8761
+
+## 🤖 AI Chatbot
+
+The application includes a Spring AI powered chatbot capable of:
+
+Finding owners
+Managing pets
+Checking veterinarians
+Creating records
+Natural language interaction
+
+## 👨‍💻 Author
+Bhupendra Bhati
+Cloud & DevOps Engineer | Java & Spring Boot Enthusiast
+
+## ⭐ Credits
+Original project inspired by the official Spring PetClinic Microservices application:
+https://github.com/spring-petclinic/spring-petclinic-microservices
