@@ -1,12 +1,24 @@
-resource "aws_eks_cluster" "petclinic" {
+module "eks" {
+  source  = "terraform-aws-modules/eks/aws"
+  version = "20.8.5"
+  cluster_name    = var.cluster_name
+  cluster_version = var.cluster_version
+  cluster_endpoint_public_access = true
+  vpc_id = module.vpc.vpc_id
+  subnet_ids = module.vpc.public_subnets
+  enable_cluster_creator_admin_permissions = true
+  eks_managed_node_groups = {
+    default = {
+      desired_size = var.desired_size
+      min_size     = var.min_size
+      max_size     = var.max_size
 
-  name     = "petclinic-cluster"
-  role_arn = aws_iam_role.eks_cluster_role.arn
+      instance_types = var.instance_types
+    }
+  }
 
-  vpc_config {
-    subnet_ids = [
-      aws_subnet.subnet1.id,
-      aws_subnet.subnet2.id
-    ]
+  tags = {
+    Terraform = "true"
+    Project   = "spring-petclinic"
   }
 }
