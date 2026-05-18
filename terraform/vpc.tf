@@ -1,24 +1,22 @@
-resource "aws_vpc" "main" {
+module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "5.1.2"
 
-  cidr_block = "10.0.0.0/16"
+  name = var.vpc_name
+
+  cidr = var.vpc_cidr
+
+  azs = var.availability_zones
+
+  public_subnets = var.public_subnets
+
+  enable_nat_gateway = false
+  single_nat_gateway = false
+
+  map_public_ip_on_launch = true
 
   tags = {
-    Name = "petclinic-vpc"
+    Terraform = "true"
+    Project   = "spring-petclinic"
   }
-}
-
-resource "aws_subnet" "subnet1" {
-
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.1.0/24"
-  availability_zone       = "ap-south-1a"
-  map_public_ip_on_launch = true
-}
-
-resource "aws_subnet" "subnet2" {
-
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.2.0/24"
-  availability_zone       = "ap-south-1b"
-  map_public_ip_on_launch = true
 }

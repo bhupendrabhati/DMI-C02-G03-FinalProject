@@ -23,3 +23,41 @@ generated/
 **/.DS_Store
 
 gateway.log
+
+# =========================
+# TERRAFORM
+# =========================
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/.terraform.lock.hcl
+
+# =========================
+# LOG FILES
+# =========================
+*.log
+gateway.log
+
+# =========================
+# MACOS
+# =========================
+.DS_Store
+
+# =========================
+# IDE
+# =========================
+.idea/
+.vscode/
+
+# =========================
+# MAVEN
+# =========================
+target/
+
+# =========================
+# KUBERNETES TEMP
+# =========================
+*.tmp
+
+docker-compose.log
+*.log

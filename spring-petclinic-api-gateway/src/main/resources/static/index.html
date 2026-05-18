@@ -69,16 +69,15 @@
 
 </head>
 
-<body>
+<body ng-controller="RouteController">
 
 <!-- NAVBAR -->
 <layout-nav></layout-nav>
 
-<!-- MAIN CONTENT -->
-<div class="container">
+<!-- CUSTOM HOMEPAGE -->
+<div class="container" ng-if="!$location.path() || $location.path() === '/welcome'">
 
     <!-- HERO SECTION -->
-
     <div class="hero-section" data-aos="fade-up">
 
         <h1 class="hero-title">
@@ -106,7 +105,6 @@
     </div>
 
     <!-- FEATURE CARDS -->
-
     <div class="feature-section">
 
         <div class="row">
@@ -155,9 +153,7 @@
 
     </div>
 
-    <!-- PET GALLERY -->
     <!-- PET SHOWCASE -->
-
     <div class="pet-showcase">
 
         <h2 class="pet-heading">
@@ -166,40 +162,32 @@
 
         <div class="pet-grid">
 
-            <!-- PET 1 -->
             <div class="pet-item">
                 <img src="/images/dog1.png">
-
                 <div class="pet-info">
                     <h3>Golden Retriever</h3>
                     <p>Friendly & Loyal</p>
                 </div>
             </div>
 
-            <!-- PET 2 -->
             <div class="pet-item">
                 <img src="/images/cat1.png">
-
                 <div class="pet-info">
                     <h3>Persian Cat</h3>
                     <p>Cute & Calm</p>
                 </div>
             </div>
 
-            <!-- PET 3 -->
             <div class="pet-item">
                 <img src="/images/dog2.png">
-
                 <div class="pet-info">
                     <h3>Beagle</h3>
                     <p>Energetic & Smart</p>
                 </div>
             </div>
 
-            <!-- PET 4 -->
             <div class="pet-item">
                 <img src="/images/cat2.png">
-
                 <div class="pet-info">
                     <h3>Siamese Cat</h3>
                     <p>Elegant & Active</p>
@@ -210,59 +198,19 @@
 
     </div>
 
-    <!-- STATS SECTION -->
+</div>
 
-    <div class="stats-section">
-
-        <div class="row">
-
-            <div class="col-md-3" data-aos="zoom-in">
-                <div class="stat-box">
-                    <h2>150+</h2>
-                    <p>Pets Registered</p>
-                </div>
-            </div>
-
-            <div class="col-md-3" data-aos="zoom-in">
-                <div class="stat-box">
-                    <h2>25+</h2>
-                    <p>Veterinarians</p>
-                </div>
-            </div>
-
-            <div class="col-md-3" data-aos="zoom-in">
-                <div class="stat-box">
-                    <h2>300+</h2>
-                    <p>Appointments</p>
-                </div>
-            </div>
-
-            <div class="col-md-3" data-aos="zoom-in">
-                <div class="stat-box">
-                    <h2>500+</h2>
-                    <p>Happy Owners</p>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ANGULAR ROUTES -->
-    <div class="container xd-container" ng-if="false">
-        <div ui-view=""></div>
-    </div>
-
+<!-- ANGULAR ROUTE VIEW -->
+<div class="container xd-container">
+    <div ui-view></div>
 </div>
 
 <!-- EMERGENCY BUTTON -->
-
 <button class="emergency-btn">
     🐾 Emergency Help
 </button>
 
 <!-- CHATBOX -->
-
 <div class="chatbox" id="chatbox">
 
     <button class="chatbox-header" onclick="toggleChatbox()">
@@ -271,10 +219,10 @@
 
     <div class="chatbox-content" id="chatbox-content">
 
-        <div class="chatbox-messages" id="chatbox-messages">
-        </div>
+        <div class="chatbox-messages" id="chatbox-messages"></div>
 
         <div class="chatbox-footer">
+
             <input
                     type="text"
                     id="chatbox-input"
@@ -285,6 +233,7 @@
             <button onclick="sendMessage()">
                 Send
             </button>
+
         </div>
 
     </div>
@@ -294,24 +243,30 @@
 <!-- MARKDOWN -->
 <script src="/webjars/marked/marked.min.js"></script>
 
-<!-- AOS ANIMATION -->
+<!-- AOS -->
 <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
 
 <script>
     AOS.init();
 
-    // Load messages
     window.onload = loadChatMessages;
-
-    // Save messages before leaving
     window.onbeforeunload = saveChatMessages;
+</script>
+
+<script>
+    angular.module('petClinicApp')
+        .controller('RouteController', function ($scope, $location) {
+            $scope.$location = $location;
+        });
 </script>
 
 <!-- FOOTER -->
 <layout-footer></layout-footer>
+
 <div class="custom-credit">
     ✨ UI Redesign by <span>BHUPENDRA BHATI</span>
 </div>
+
 
 </body>
 
